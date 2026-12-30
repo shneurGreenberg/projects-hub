@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T00:00:00.000Z",
+  "generated_at": "2026-12-30T04:21:02.632Z",
   "categories": [
     "קהילה וזיכרון",
     "אירועים וחגים",
@@ -49,5 +49,71 @@
       "order": 6
     }
   },
-  "projects": []
+  "projects": [
+    {
+      "project_id": "lev-fundraising",
+      "title": "❤️ פרויקט לב — גיוס תרומות ומענקים",
+      "category": "תוכן ומדיה",
+      "status": "פעיל",
+      "updated": "2026-12-30",
+      "description": "פרויקט / מרכז \"לב\" — Интеграционный центр «Лев» (АНО, נרשם 2017) / \"Lev\" Integration Center: מרכז אינטגרציה לילדים וצעירים עם מוגבלויות התפתחותיות בנובוסיבירסק, פתוח לכל ילד בלי הבדל דת ולאום. נפתח בספטמבר 2023 ביוזמת קהילת בית חב״ד נובוסיבירסק והרב זלמן זקלס (המייסד), בתמיכת ממשלת מחוז נובוסיבירסק, ופועל בתוך הליציאום היהודי \"אור אבנר\" (רחוב שקספירה 9A). שילוב ב־3 שלבים: ייעוץ וקבוצות מותאמות ← פעילות משותפת מונחית",
+      "link": "https://levcenter.ru",
+      "owner_bot": "❤️ גיוס לב",
+      "summary": "פרויקט / מרכז \"לב\" — Интеграционный центр «Лев» (АНО, נרשם 2017) / \"Lev\" Integration Center: מרכז אינטגרציה לילדים וצעירים עם מוגבלויות התפתחותיות בנובוסיבירסק, פתוח לכל ילד בלי...",
+      "collaborators": [
+        "שניאור"
+      ],
+      "links": [
+        {
+          "label": "קישור 1",
+          "url": "https://fjc-fsu.org/lev/"
+        }
+      ],
+      "log": []
+    },
+    {
+      "project_id": "kaddish-board",
+      "title": "🕯️ מערכת קדיש",
+      "category": "קהילה וזיכרון",
+      "status": "פעיל",
+      "updated": "2026-12-30",
+      "description": "מה זה: מערכת SaaS עצמאית לבתי כנסת (בעיקר לשלוחי חב״ד ברוסיה ובעולם): לוח תצוגה עם יארצייטים ומודעות (/s/{slug}) + פאנל ניהול + שליחת SMS לקרובים שמביאה תרומות ואנשים לקדיש, בתוספת תמיכה ועדכונים. ערך ייחודי: בלי עמלה על תרומות; עובד ברוסיה בלי VPN. זה לא CRM (לרוב השלוחים כבר יש מערכת קהילה משלהם). קהילות פעילות: novosibirsk, tomsk, kaliningrad ועוד. איש קשר בקלינינגרד: אברהם ברוך דייטש. לוח נוסף: מסך בית הכנסת בבית",
+      "link": "https://github.com/shneurGreenberg/synagogue-memorial-saas",
+      "owner_bot": "שניאור",
+      "summary": "מה זה: מערכת SaaS עצמאית לבתי כנסת (בעיקר לשלוחי חב״ד ברוסיה ובעולם): לוח תצוגה עם יארצייטים ומודעות (/s/{slug}) + פאנל ניהול + שליחת SMS לקרובים שמביאה תרומות ואנשים לקדיש, בתו...",
+      "collaborators": [
+        "שניאור"
+      ],
+      "links": [
+        {
+          "label": "קישור 1",
+          "url": "https://shneurgreenberg.github.io/synagogue-memorial-saas/#/s/novosibirsk"
+        },
+        {
+          "label": "קישור 2",
+          "url": "https://synagogue-kadish-waw-shneur.waw0.amvera.tech/"
+        },
+        {
+          "label": "קישור 3",
+          "url": "https://synagogue-kadish-shneur.msk1.amvera.tech/"
+        }
+      ],
+      "log": []
+    },
+    {
+      "project_id": "stage-media-controller",
+      "title": "שליטת במה",
+      "category": "אירועים וחגים",
+      "status": "פעיל",
+      "updated": "2026-12-30",
+      "description": "stage-media-controller הוא יישום סטטי ב־GitHub Pages של החשבון shneurGreenberg (מתוך תיקיית docs), לשליטה במסך מצגת מהטלפון בזמן אמת (WebRTC/PeerJS, בלי שרת). ממיר pptx ו־pdf לשקפים בדפדפן. יש גם רשימת קישורים מסונכרנת, תצוגות ממוזערות ליוטיוב ולווידאו, וקוד QR. כתובת חיה: https://shneurgreenberg.github.io/stage-media-controller/",
+      "link": "https://shneurgreenberg.github.io/stage-media-controller/",
+      "owner_bot": "שניאור",
+      "summary": "stage-media-controller הוא יישום סטטי ב־GitHub Pages של החשבון shneurGreenberg (מתוך תיקיית docs), לשליטה במסך מצגת מהטלפון בזמן אמת (WebRTC/PeerJS, בלי שרת). ממיר pptx ו־pdf לש...",
+      "collaborators": [
+        "שניאור"
+      ],
+      "log": []
+    }
+  ]
 }
