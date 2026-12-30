@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  loadProjectNoteMarkdown,
+  loadPublishedData,
+  renderSafeMarkdown,
+  withBase,
+  type PublishedProject,
+  type StatusMeta,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+  const data = loadPublishedData();
+  return (data.projects || []).map((project) => ({
+    params: { id: project.project_id },
+    props: {
+      project,
+      statusMeta: data.statuses[project.status] || {
+        icon: '•',
+        label: project.status,
+        color: '#475569',
+        order: 99,
+      },
+    },
+  }));
+}
+
+interface Props {
+  project: PublishedProject;
+  statusMeta: StatusMeta;
+}
+
+const { project, statusMeta } = Astro.props;
+const markdownBody = loadProjectNoteMarkdown(project.project_id);
+const renderedBody = renderSafeMarkdown(markdownBody);
+const logEntries = [...(project.log || [])].reverse();
+---
+
+<BaseLayout title={`${project.title} — מרכז פרויקטים`} description={project.description}>
+  <a class="back-link" href={withBase('')}>→ חזרה לכל הפרויקטים</a>
+
+  <section class="detail-hero">
+    <h1 class="detail-title bidi">{project.title}</h1>
+
+    <div class="detail-badges">
+      <span class="status-badge" style={`color: ${statusMeta.color}`}>
+        <span aria-hidden="true">{statusMeta.icon}</span>
+        <span>{statusMeta.label}</span>
+      </span>
+      <span>קטגוריה: <strong>{project.category}</strong></span>
+      {project.owner_bot && <span>בוט אחראי: <strong>{project.owner_bot}</strong></span>}
+      {project.started && <span>התחלה: {project.started}</span>}
+      {project.updated && <span>עודכן: {project.updated}</span>}
+    </div>
+
+    <p class="detail-description bidi">{project.description}</p>
+
+    {project.summary && project.summary !== project.description && (
+      <p class="card-summary bidi" style="margin-bottom: 16px;">{project.summary}</p>
+    )}
+
+    <div class="detail-cta">
+      <a class="btn-primary" href={project.link} target="_blank" rel="noopener noreferrer">
+        לפרויקט ↗
+      </a>
+      {project.links && project.links.map((item) => (
+        <a class="btn-secondary" href={item.url} target="_blank" rel="noopener noreferrer">
+          {item.label} ↗
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {(project.next_steps?.length || project.collaborators?.length || project.related?.length) && (
+    <section class="detail-grid">
+      {project.next_steps && project.next_steps.length > 0 && (
+        <div class="detail-card">
+          <h2>צעדים הבאים</h2>
+          <ul>
+            {project.next_steps.map((step) => (
+              <li class="bidi">{step}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {(project.collaborators?.length || project.related?.length) && (
+        <div class="detail-card">
+          {project.collaborators && project.collaborators.length > 0 && (
+            <div style="margin-bottom: 14px;">
+              <h2>משתתפים</h2>
+              <ul class="tag-list">
+                {project.collaborators.map((person) => (
+                  <li class="tag-pill bidi">{person}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {project.related && project.related.length > 0 && (
+            <div>
+              <h2>קשור ל־</h2>
+              <ul class="tag-list">
+                {project.related.map((rel) => (
+                  <li class="tag-pill bidi">{rel}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  )}
+
+  {renderedBody && (
+    <section class="detail-card" style="margin-bottom: 20px;">
+      <h2>פרטי הפרויקט</h2>
+      <div class="prose bidi" set:html={renderedBody} />
+    </section>
+  )}
+
+  {logEntries.length > 0 && (
+    <section class="detail-card">
+      <h2>יומן עדכונים</h2>
+      <ol class="timeline">
+        {logEntries.map((entry) => (
+          <li class="timeline-item">
+            {(entry.date || entry.author) && (
+              <div class="timeline-meta">
+                {entry.date && <span>{entry.date}</span>}
+                {entry.date && entry.author && <span> · </span>}
+                {entry.author && <span>{entry.author}</span>}
+              </div>
+            )}
+            <div class="bidi">{entry.text}</div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,90 @@
+{
+  "siteUrl": "https://shneurgreenberg.github.io",
+  "siteBase": "/projects-hub",
+  "timezone": "Asia/Novosibirsk",
+  "projectsSubdir": "02 - פרויקטים",
+  "templateFile": "_תבנית פרויקט.md",
+  "excludedFiles": [
+    "פרויקטים פתוחים.md",
+    "_תבנית פרויקט.md",
+    "מרכז פרויקטים.base",
+    "הוראות עבודה וייבוא קהילה.md",
+    "אינבנטור חומרים מקהלת אור אבנר.md"
+  ],
+  "categories": [
+    "קהילה וזיכרון",
+    "אירועים וחגים",
+    "תוכן ומדיה",
+    "גיוס וכספים",
+    "עסקים",
+    "משפחה ושורשים",
+    "מערכות ובוטים",
+    "אישי",
+    "אחר"
+  ],
+  "statuses": {
+    "רעיון": {
+      "label": "רעיון",
+      "icon": "💡",
+      "color": "#7c3aed",
+      "order": 3
+    },
+    "פעיל": {
+      "label": "פעיל",
+      "icon": "🚀",
+      "color": "#15803d",
+      "order": 1
+    },
+    "ממתין": {
+      "label": "ממתין",
+      "icon": "⏳",
+      "color": "#b45309",
+      "order": 2
+    },
+    "מושהה": {
+      "label": "מושהה",
+      "icon": "⏸️",
+      "color": "#475569",
+      "order": 4
+    },
+    "הושלם": {
+      "label": "הושלם",
+      "icon": "✅",
+      "color": "#0369a1",
+      "order": 5
+    },
+    "ארכיון": {
+      "label": "ארכיון",
+      "icon": "📦",
+      "color": "#64748b",
+      "order": 6
+    }
+  },
+  "privacy": {
+    "defaultVisibility": "visible",
+    "allowedHiddenFields": [
+      "collaborators",
+      "links",
+      "next_steps",
+      "related",
+      "log",
+      "body",
+      "summary",
+      "owner_bot",
+      "started"
+    ],
+    "requiredPublicFields": [
+      "title",
+      "description",
+      "link"
+    ]
+  },
+  "paths": {
+    "inbox": "inbox",
+    "processed": "inbox/processed",
+    "rejected": "inbox/rejected",
+    "adminUpdates": "admin-updates",
+    "published": "published",
+    "logs": "logs"
+  }
+}

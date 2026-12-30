@@ -1,0 +1,63 @@
+backend:
+  name: github
+  repo: shneurgreenberg/projects-hub
+  branch: main
+  # Optional: configure your own OAuth proxy URL outside this repo if using OAuth instead of PAT login.
+
+locale: he
+
+collections:
+  - name: admin_updates
+    label: עדכוני אדמין לכספת
+    label_singular: עדכון אדמין
+    folder: admin-updates
+    create: true
+    extension: yaml
+    format: yaml
+    slug: "{{year}}-{{month}}-{{day}}T{{hour}}-{{minute}}-{{second}}Z-{{fields.project_id}}-shneur"
+    fields:
+      - { label: "מזהה פרויקט (project_id)", name: "project_id", widget: "string", pattern: ["^[a-z0-9][a-z0-9-]*$", "אותיות אנגליות קטנות, ספרות ומקפים בלבד"] }
+      - { label: "פעולה", name: "action", widget: "select", options: ["update", "create", "log"], default: "update" }
+      - { label: "כותרת (חובה לפרויקט חדש)", name: "title", widget: "string", required: false }
+      - { label: "מדווח", name: "reported_by", widget: "string", default: "שניאור" }
+      - { label: "תאריך דיווח", name: "reported_at", widget: "datetime" }
+      - label: "שדות לעדכון (set)"
+        name: "set"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "תיאור (description)", name: "description", widget: "text", required: false }
+          - { label: "קישור ראשי (link)", name: "link", widget: "string", required: false }
+          - label: "קטגוריה"
+            name: "category"
+            widget: "select"
+            required: false
+            options:
+              - "קהילה וזיכרון"
+              - "אירועים וחגים"
+              - "תוכן ומדיה"
+              - "גיוס וכספים"
+              - "עסקים"
+              - "משפחה ושורשים"
+              - "מערכות ובוטים"
+              - "אישי"
+              - "אחר"
+          - label: "סטטוס"
+            name: "status"
+            widget: "select"
+            required: false
+            options: ["רעיון", "פעיל", "ממתין", "מושהה", "הושלם", "ארכיון"]
+          - { label: "בוט אחראי", name: "owner_bot", widget: "string", required: false }
+          - { label: "תקציר", name: "summary", widget: "string", required: false }
+          - label: "נראות (visibility — אדמין בלבד)"
+            name: "visibility"
+            widget: "select"
+            required: false
+            options: ["visible", "hidden"]
+          - label: "שדות מוסתרים (hidden_fields — אדמין בלבד)"
+            name: "hidden_fields"
+            widget: "select"
+            multiple: true
+            required: false
+            options: ["collaborators", "links", "next_steps", "related", "log", "body", "summary", "owner_bot", "started"]
+      - { label: "שורת יומן (log)", name: "log", widget: "string", required: false }

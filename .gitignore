@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+site/node_modules/
+
+# Astro build output
+site/dist/
+site/.astro/
+
+# Local runtime & secrets (never commit)
+hub.local.json
+.env
+.env.*
+inbox/
+logs/
+backfill-proposal.yaml
+*.bak
+*.backup
+backups/
+
+# OS & Editor
+.DS_Store
+Thumbs.db

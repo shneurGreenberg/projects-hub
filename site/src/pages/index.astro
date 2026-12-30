@@ -1,0 +1,384 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadPublishedData, withBase } from '../lib/data';
+
+const data = loadPublishedData();
+const projects = data.projects || [];
+const categories = data.categories || [];
+const statuses = data.statuses || {};
+
+const totalCount = projects.length;
+const activeCount = projects.filter((p) => p.status === 'פעיל').length;
+const waitingCount = projects.filter((p) => p.status === 'ממתין').length;
+const doneCount = projects.filter((p) => p.status === 'הושלם').length;
+
+const ownerBots = Array.from(
+  new Set(projects.map((p) => p.owner_bot).filter((b): b is string => Boolean(b)))
+).sort((a, b) => a.localeCompare(b, 'he'));
+
+const recentlyUpdated = [...projects]
+  .sort((a, b) => (b.updated || '').localeCompare(a.updated || ''))
+  .slice(0, 5);
+
+const activeCategories = categories.filter((cat) => projects.some((p) => p.category === cat));
+const extraCategories = Array.from(
+  new Set(projects.map((p) => p.category).filter((c) => !categories.includes(c)))
+);
+const orderedCategories = [...activeCategories, ...extraCategories];
+
+const statusOrderMap = Object.fromEntries(
+  Object.entries(statuses).map(([k, v]) => [k, v.order ?? 99])
+);
+---
+
+<BaseLayout title="מרכז פרויקטים">
+  <section class="stats-grid" aria-label="סיכום פרויקטים">
+    <div class="stat-card">
+      <div class="stat-value" id="stat-total">{totalCount}</div>
+      <div class="stat-label">סה״כ פרויקטים</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="stat-active">{activeCount}</div>
+      <div class="stat-label">🚀 פעילים</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="stat-waiting">{waitingCount}</div>
+      <div class="stat-label">⏳ ממתינים</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="stat-done">{doneCount}</div>
+      <div class="stat-label">✅ הושלמו</div>
+    </div>
+  </section>
+
+  <section class="controls-panel" aria-label="חיפוש וסינון">
+    <div class="search-row">
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="חיפוש פרויקטים (עברית, אנגלית, רוסית)..."
+        aria-label="חיפוש פרויקטים"
+      />
+    </div>
+
+    <div class="category-chips" role="group" aria-label="סינון לפי קטגוריה">
+      <button type="button" class="chip" data-cat="" aria-pressed="true">הכל</button>
+      {orderedCategories.map((cat) => (
+        <button type="button" class="chip" data-cat={cat} aria-pressed="false">{cat}</button>
+      ))}
+    </div>
+
+    <div class="filter-selects">
+      <div class="field-group">
+        <label for="status-filter">סטטוס</label>
+        <select id="status-filter">
+          <option value="">כל הסטטוסים</option>
+          {Object.entries(statuses).map(([key, meta]) => (
+            <option value={key}>{meta.icon} {meta.label}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="bot-filter">בוט אחראי</label>
+        <select id="bot-filter">
+          <option value="">כל האחראים</option>
+          {ownerBots.map((bot) => (
+            <option value={bot}>{bot}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="sort-select">מיון</label>
+        <select id="sort-select">
+          <option value="updated">תאריך עדכון (חדש קודם)</option>
+          <option value="title">שם פרויקט (א-ת)</option>
+          <option value="status">סטטוס</option>
+        </select>
+      </div>
+
+      <button type="button" id="clear-filters" class="clear-btn">נקה סינון</button>
+    </div>
+  </section>
+
+  {recentlyUpdated.length > 0 && (
+    <section class="recent-box" id="recent-section" aria-label="עודכנו לאחרונה">
+      <h2 class="section-title">עודכנו לאחרונה</h2>
+      <ul class="recent-list">
+        {recentlyUpdated.map((p) => {
+          const st = statuses[p.status] || { icon: '•', label: p.status, color: '#475569' };
+          return (
+            <li class="recent-item">
+              <a class="bidi" href={withBase(`projects/${p.project_id}/`)}>{p.title}</a>
+              <span class="recent-meta">
+                <span>{st.icon} {st.label}</span>
+                <span>{p.updated}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
+
+  <div id="results-summary" class="stat-label" style="margin-bottom: 14px;" aria-live="polite"></div>
+
+  {projects.length === 0 ? (
+    <div class="empty-state">
+      <h2>אין עדיין פרויקטים מפורסמים</h2>
+      <p>לאחר אישור ה־Backfill והרצת הייצוא הציבורי, הפרויקטים יופיעו כאן אוטומטית.</p>
+    </div>
+  ) : (
+    <div id="projects-container">
+      {orderedCategories.map((cat) => {
+        const catProjects = projects.filter((p) => p.category === cat);
+        return (
+          <section class="category-section" data-category-section={cat}>
+            <h2 class="category-heading">
+              <span>{cat}</span>
+              <span class="category-count" data-category-count={cat}>{catProjects.length}</span>
+            </h2>
+            <div class="cards-grid" data-cards-grid={cat}>
+              {catProjects.map((project) => {
+                const st = statuses[project.status] || { icon: '•', label: project.status, color: '#475569', order: 99 };
+                const firstNextStep = project.next_steps && project.next_steps.length > 0 ? project.next_steps[0] : '';
+                return (
+                  <article
+                    class="project-card"
+                    data-project-card
+                    data-id={project.project_id}
+                    data-title={project.title}
+                    data-category={project.category}
+                    data-status={project.status}
+                    data-status-order={st.order ?? 99}
+                    data-bot={project.owner_bot || ''}
+                    data-updated={project.updated || ''}
+                  >
+                    <div class="card-top">
+                      <h3 class="card-title bidi">
+                        <a href={withBase(`projects/${project.project_id}/`)}>{project.title}</a>
+                      </h3>
+                      <span class="status-badge" style={`color: ${st.color}`}>
+                        <span aria-hidden="true">{st.icon}</span>
+                        <span>{st.label}</span>
+                      </span>
+                    </div>
+
+                    <p class="card-description bidi">{project.description}</p>
+
+                    {project.summary && project.summary !== project.description && (
+                      <p class="card-summary bidi">{project.summary}</p>
+                    )}
+
+                    <div class="card-meta">
+                      <span>קטגוריה: {project.category}</span>
+                      {project.owner_bot && <span>אחראי: {project.owner_bot}</span>}
+                      {project.updated && <span>עודכן: {project.updated}</span>}
+                    </div>
+
+                    {firstNextStep && (
+                      <div class="card-next-step bidi">
+                        <strong>הצעד הבא:</strong> {firstNextStep}
+                      </div>
+                    )}
+
+                    <div class="card-actions">
+                      <a
+                        class="btn-primary"
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        לפרויקט ↗
+                      </a>
+                      <a class="btn-secondary" href={withBase(`projects/${project.project_id}/`)}>
+                        פרטים נוספים
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  )}
+
+  <div id="no-matches" class="empty-state" style="display: none;">
+    לא נמצאו פרויקטים התואמים לסינון או לחיפוש.
+  </div>
+
+  <script
+    is:inline
+    define:vars={{
+      searchIndexUrl: withBase('search-index.json'),
+      statusOrderMap,
+    }}
+  >
+    (function () {
+      var searchInput = document.getElementById('search-input');
+      var statusFilter = document.getElementById('status-filter');
+      var botFilter = document.getElementById('bot-filter');
+      var sortSelect = document.getElementById('sort-select');
+      var clearBtn = document.getElementById('clear-filters');
+      var chips = Array.from(document.querySelectorAll('.chip[data-cat]'));
+      var cards = Array.from(document.querySelectorAll('[data-project-card]'));
+      var sections = Array.from(document.querySelectorAll('[data-category-section]'));
+      var noMatches = document.getElementById('no-matches');
+      var resultsSummary = document.getElementById('results-summary');
+
+      var searchIndexMap = new Map();
+      var selectedCategory = '';
+
+      function normalize(str) {
+        return String(str || '').toLowerCase().trim();
+      }
+
+      function loadStateFromUrl() {
+        var params = new URLSearchParams(window.location.search);
+        selectedCategory = params.get('category') || '';
+        if (statusFilter) statusFilter.value = params.get('status') || '';
+        if (botFilter) botFilter.value = params.get('bot') || '';
+        if (searchInput) searchInput.value = params.get('q') || '';
+        if (sortSelect) sortSelect.value = params.get('sort') || 'updated';
+        updateChipPressed();
+      }
+
+      function syncUrl() {
+        var params = new URLSearchParams();
+        if (selectedCategory) params.set('category', selectedCategory);
+        if (statusFilter && statusFilter.value) params.set('status', statusFilter.value);
+        if (botFilter && botFilter.value) params.set('bot', botFilter.value);
+        if (searchInput && searchInput.value.trim()) params.set('q', searchInput.value.trim());
+        if (sortSelect && sortSelect.value && sortSelect.value !== 'updated') {
+          params.set('sort', sortSelect.value);
+        }
+        var qs = params.toString();
+        var nextUrl = window.location.pathname + (qs ? '?' + qs : '');
+        window.history.replaceState(null, '', nextUrl);
+      }
+
+      function updateChipPressed() {
+        chips.forEach(function (chip) {
+          var cat = chip.getAttribute('data-cat') || '';
+          chip.setAttribute('aria-pressed', cat === selectedCategory ? 'true' : 'false');
+        });
+      }
+
+      function applyFiltersAndSort() {
+        var q = normalize(searchInput ? searchInput.value : '');
+        var terms = q ? q.split(/\s+/).filter(Boolean) : [];
+        var st = statusFilter ? statusFilter.value : '';
+        var bot = botFilter ? botFilter.value : '';
+        var sortBy = sortSelect ? sortSelect.value : 'updated';
+
+        var visibleTotal = 0;
+
+        sections.forEach(function (section) {
+          var grid = section.querySelector('[data-cards-grid]');
+          var sectionCards = Array.from(section.querySelectorAll('[data-project-card]'));
+
+          // Sort within each category grid
+          sectionCards.sort(function (a, b) {
+            if (sortBy === 'title') {
+              return (a.dataset.title || '').localeCompare(b.dataset.title || '', 'he');
+            }
+            if (sortBy === 'status') {
+              var oa = Number(a.dataset.statusOrder || statusOrderMap[a.dataset.status] || 99);
+              var ob = Number(b.dataset.statusOrder || statusOrderMap[b.dataset.status] || 99);
+              if (oa !== ob) return oa - ob;
+              return (b.dataset.updated || '').localeCompare(a.dataset.updated || '');
+            }
+            return (b.dataset.updated || '').localeCompare(a.dataset.updated || '');
+          });
+
+          var sectionVisible = 0;
+          sectionCards.forEach(function (card) {
+            if (grid) grid.appendChild(card);
+
+            var matchCat = !selectedCategory || card.dataset.category === selectedCategory;
+            var matchStatus = !st || card.dataset.status === st;
+            var matchBot = !bot || card.dataset.bot === bot;
+
+            var matchQuery = true;
+            if (terms.length > 0) {
+              var haystack = searchIndexMap.get(card.dataset.id) || normalize(card.textContent);
+              matchQuery = terms.every(function (t) {
+                return haystack.indexOf(t) !== -1;
+              });
+            }
+
+            var show = matchCat && matchStatus && matchBot && matchQuery;
+            card.style.display = show ? '' : 'none';
+            if (show) {
+              sectionVisible++;
+              visibleTotal++;
+            }
+          });
+
+          section.style.display = sectionVisible > 0 ? '' : 'none';
+          var countEl = section.querySelector('[data-category-count]');
+          if (countEl) countEl.textContent = String(sectionVisible);
+        });
+
+        if (noMatches) {
+          noMatches.style.display = cards.length > 0 && visibleTotal === 0 ? '' : 'none';
+        }
+
+        if (resultsSummary) {
+          var hasFilter = Boolean(selectedCategory || st || bot || q);
+          resultsSummary.textContent = hasFilter
+            ? 'מציג ' + visibleTotal + ' מתוך ' + cards.length + ' פרויקטים'
+            : '';
+        }
+
+        syncUrl();
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectedCategory = chip.getAttribute('data-cat') || '';
+          updateChipPressed();
+          applyFiltersAndSort();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFiltersAndSort);
+      if (statusFilter) statusFilter.addEventListener('change', applyFiltersAndSort);
+      if (botFilter) botFilter.addEventListener('change', applyFiltersAndSort);
+      if (sortSelect) sortSelect.addEventListener('change', applyFiltersAndSort);
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          selectedCategory = '';
+          if (searchInput) searchInput.value = '';
+          if (statusFilter) statusFilter.value = '';
+          if (botFilter) botFilter.value = '';
+          if (sortSelect) sortSelect.value = 'updated';
+          updateChipPressed();
+          applyFiltersAndSort();
+        });
+      }
+
+      loadStateFromUrl();
+      applyFiltersAndSort();
+
+      fetch(searchIndexUrl)
+        .then(function (r) {
+          return r.ok ? r.json() : [];
+        })
+        .then(function (entries) {
+          entries.forEach(function (entry) {
+            searchIndexMap.set(entry.id, normalize(entry.text));
+          });
+          if (searchInput && searchInput.value.trim()) {
+            applyFiltersAndSort();
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</BaseLayout>

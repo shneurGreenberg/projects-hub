@@ -1,0 +1,16 @@
+{
+  "name": "projects-hub-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/heebo": "^5.2.5",
+    "astro": "^5.7.10",
+    "marked": "^15.0.11"
+  }
+}

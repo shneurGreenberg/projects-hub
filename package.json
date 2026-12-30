@@ -1,0 +1,25 @@
+{
+  "name": "projects-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shneur's Projects Hub (מרכז פרויקטים) — Obsidian vault to public Hebrew RTL GitHub Pages",
+  "scripts": {
+    "backfill": "node scripts/backfill.mjs",
+    "backfill:apply": "node scripts/backfill.mjs --apply",
+    "merge": "node scripts/merge-inbox.mjs",
+    "export": "node scripts/export-and-push.mjs --no-push",
+    "export:dry-run": "node scripts/export-and-push.mjs --dry-run",
+    "export:push": "node scripts/export-and-push.mjs",
+    "validate:published": "node scripts/validate-published.mjs",
+    "inbox:server": "node scripts/inbox-server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm --prefix site run build",
+    "site:preview": "npm --prefix site run preview",
+    "sync": "npm run merge && npm run export:push"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0"
+  }
+}
