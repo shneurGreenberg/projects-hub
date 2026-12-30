@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:21:02.632Z",
+  "generated_at": "2026-12-30T04:29:32.365Z",
   "categories": [
     "קהילה וזיכרון",
     "אירועים וחגים",
@@ -99,6 +99,220 @@
         }
       ],
       "log": []
+    },
+    {
+      "project_id": "dalven-raff-family",
+      "title": "ארכיון שורשים ועץ משפחה — דאלוון, ראף וגרינברג",
+      "category": "משפחה ושורשים",
+      "status": "פעיל",
+      "updated": "2026-12-30",
+      "description": "ארכיון שורשים אינטראקטיבי וסייר אילן יוחסין ללא הגבלת דורות של משפחות דאלוון, ראף, גרינברג וסנטר, כולל מהדורת השוואה נוספת בפורמט ourfamily.md.",
+      "link": "https://shneurgreenberg.github.io/dalven-raff-family/",
+      "started": "2026-12-30",
+      "owner_bot": "שניאור",
+      "summary": "ארכיון שורשים אינטראקטיבי וסייר עץ משפחה למשפחות דאלוון, ראף וגרינברג.",
+      "collaborators": [
+        "שניאור"
+      ],
+      "next_steps": [],
+      "related": [],
+      "links": [
+        {
+          "label": "מהדורת ourfamily.md",
+          "url": "https://shneurgreenberg.github.io/dalven-raff-ourfamily/"
+        },
+        {
+          "label": "מאגר קוד (GitHub)",
+          "url": "https://github.com/shneurGreenberg/dalven-raff-family"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-30",
+          "author": "Antigravity",
+          "text": "נוסף למרכז הפרויקטים עם קישור חי ל-GitHub Pages ומהדורת ourfamily.md"
+        }
+      ]
+    },
+    {
+      "project_id": "chabad-kinder",
+      "title": "אתר גן ובית ספר חב״ד (Chabad Kinder)",
+      "category": "קהילה וזיכרון",
+      "status": "פעיל",
+      "updated": "2026-12-30",
+      "description": "אתר תלת־לשוני לקמפוס גני הילדים ובית הספר של חב״ד, מציג מידע להורים, תוכניות חינוכיות והרשמה.",
+      "link": "https://shneurgreenberg.github.io/chabad-kinder/",
+      "started": "2026-12-30",
+      "owner_bot": "שניאור",
+      "summary": "אתר תלת־לשוני לקמפוס גני הילדים ובית הספר של חב״ד.",
+      "collaborators": [
+        "שניאור"
+      ],
+      "next_steps": [],
+      "related": [],
+      "links": [
+        {
+          "label": "מאגר קוד (GitHub)",
+          "url": "https://github.com/shneurGreenberg/chabad-kinder"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-30",
+          "author": "Antigravity",
+          "text": "נוסף למרכז הפרויקטים"
+        }
+      ]
+    },
+    {
+      "project_id": "or-avner-site",
+      "title": "אתר הליציאום היהודי אור אבנר נובוסיבירסק",
+      "category": "קהילה וזיכרון",
+      "status": "פעיל",
+      "updated": "2026-12-30",
+      "description": "עמוד הבית ואתר התדמית של הליציאום היהודי \"אור אבנר\" בנובוסיבירסק — מידע על מוסד החינוך, תוכניות הלימוד ופעילות הקהילה.",
+      "link": "https://shneurgreenberg.github.io/or-avner-site/",
+      "started": "2026-12-30",
+      "owner_bot": "שניאור",
+      "summary": "אתר הבית של הליציאום היהודי \"אור אבנר\" בנובוסיבירסק.",
+      "collaborators": [
+        "שניאור"
+      ],
+      "next_steps": [],
+      "related": [],
+      "links": [
+        {
+          "label": "מאגר קוד (GitHub)",
+          "url": "https://github.com/shneurGreenberg/or-avner-site"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-30",
+          "author": "Antigravity",
+          "text": "נוסף למרכז הפרויקטים"
+        }
+      ]
+    },
+    {
+      "project_id": "levcenter-replica",
+      "title": "אתר מרכז לב — גרסה דו־לשונית עצמאית",
+      "category": "גיוס וכספים",
+      "status": "פעיל",
+      "updated": "2026-12-30",
+      "description": "גרסה דו־לשונית עצמאית ומהירה של אתר מרכז האינטגרציה \"לב\" בנובוסיבירסק, מאוחסנת ב-GitHub Pages להצגה בינלאומית וגיוס תומכים.",
+      "link": "https://shneurgreenberg.github.io/levcenter-replica/",
+      "started": "2026-12-30",
+      "owner_bot": "שניאור",
+      "summary": "גרסה דו־לשונית עצמאית של אתר מרכז \"לב\" בנובוסיבירסק.",
+      "collaborators": [
+        "שניאור"
+      ],
+      "next_steps": [],
+      "related": [],
+      "links": [
+        {
+          "label": "מאגר קוד (GitHub)",
+          "url": "https://github.com/shneurGreenberg/levcenter-replica"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-30",
+          "author": "Antigravity",
+          "text": "נוסף למרכז הפרויקטים"
+        }
+      ]
+    },
+    {
+      "project_id": "chabad-report-site",
+      "title": "דוח פעילות בית חב״ד נובוסיבירסק",
+      "category": "קהילה וזיכרון",
+      "status": "פעיל",
+      "updated": "2026-12-30",
+      "description": "אתר דוח פעילות אינטראקטיבי המציג את העשייה, המוסדות והנתונים של קהילת בית חב״ד נובוסיבירסק.",
+      "link": "https://shneurgreenberg.github.io/chabad-report-site/",
+      "started": "2026-12-30",
+      "owner_bot": "שניאור",
+      "summary": "אתר דוח פעילות של בית חב״ד נובוסיבירסק.",
+      "collaborators": [
+        "שניאור"
+      ],
+      "next_steps": [],
+      "related": [],
+      "links": [
+        {
+          "label": "מאגר קוד (GitHub)",
+          "url": "https://github.com/shneurGreenberg/chabad-report-site"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-30",
+          "author": "Antigravity",
+          "text": "נוסף למרכז הפרויקטים"
+        }
+      ]
+    },
+    {
+      "project_id": "projects-hub",
+      "title": "מרכז פרויקטים (Projects Hub)",
+      "category": "מערכות ובוטים",
+      "status": "פעיל",
+      "updated": "2026-12-30",
+      "description": "אתר ציבורי בעברית (RTL) המציג את כל הפרויקטים של שניאור מתוך כספת Obsidian כמקור אמת יחיד, עם סינון, חיפוש, קליטת עדכונים מבוטים דרך inbox, סינון פרטיות ופריסה אוטומטית ל-GitHub Pages.",
+      "link": "https://shneurgreenberg.github.io/projects-hub/",
+      "started": "2026-12-30",
+      "owner_bot": "שניאור",
+      "summary": "מרכז הפרויקטים הציבורי של שניאור — מבוסס Obsidian ו-Astro ב-GitHub Pages.",
+      "collaborators": [
+        "שניאור"
+      ],
+      "next_steps": [],
+      "related": [],
+      "links": [
+        {
+          "label": "מאגר קוד (GitHub)",
+          "url": "https://github.com/shneurGreenberg/projects-hub"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-30",
+          "author": "Antigravity",
+          "text": "הושק האתר החי ב-GitHub Pages עם תהליך CI/CD מלא"
+        }
+      ]
+    },
+    {
+      "project_id": "beit-menachem-bulletin",
+      "title": "עלון שבת שבועי — בית מנחם גבעת שרת",
+      "category": "קהילה וזיכרון",
+      "status": "פעיל",
+      "updated": "2026-12-30",
+      "description": "עלון שבת שבועי דיגיטלי ומודפס לקהילת בית מנחם חב״ד גבעת שרת, בית שמש — זמני תפילות, הודעות קהילה ותוכן שבועי.",
+      "link": "https://shneurgreenberg.github.io/beit-menachem-bulletin/",
+      "started": "2026-12-30",
+      "owner_bot": "שניאור",
+      "summary": "עלון שבת שבועי לקהילת בית מנחם חב״ד גבעת שרת, בית שמש.",
+      "collaborators": [
+        "שניאור"
+      ],
+      "next_steps": [],
+      "related": [],
+      "links": [
+        {
+          "label": "מאגר קוד (GitHub)",
+          "url": "https://github.com/shneurGreenberg/beit-menachem-bulletin"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-30",
+          "author": "Antigravity",
+          "text": "נוסף למרכז הפרויקטים"
+        }
+      ]
     },
     {
       "project_id": "stage-media-controller",
