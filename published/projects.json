@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T04:29:32.365Z",
+  "generated_at": "2026-12-30T04:49:48.445Z",
   "categories": [
     "קהילה וזיכרון",
     "אירועים וחגים",
@@ -251,6 +251,41 @@
           "date": "2026-12-30",
           "author": "Antigravity",
           "text": "נוסף למרכז הפרויקטים"
+        }
+      ]
+    },
+    {
+      "project_id": "fit-coach-3d",
+      "title": "מוצ׳י פיט 3D — מאמן כושר תלת־ממדי",
+      "category": "אישי",
+      "status": "פעיל",
+      "updated": "2026-12-30",
+      "description": "אפליקציית ספורט ואימונים דרך ריקוד ומוזיקה בתלת־ממד (מוצ׳י פיט 3D) שנבנתה ב-Antigravity CLI עבור אלי — עם מאמן תלת־ממדי, אקוולייזר שרוקד לקצב המוזיקה ומעקב תנועה מלא במצלמה (MediaPipe).",
+      "link": "https://shneurgreenberg.github.io/fit-coach-3d/",
+      "started": "2026-12-28",
+      "owner_bot": "שניאור",
+      "summary": "אפליקציית אימוני ספורט דרך ריקוד ומוזיקה בתלת־ממד עם מעקב תנועה במצלמה.",
+      "collaborators": [
+        "שניאור",
+        "אלי"
+      ],
+      "next_steps": [],
+      "links": [
+        {
+          "label": "מאגר קוד (GitHub)",
+          "url": "https://github.com/shneurGreenberg/fit-coach-3d"
+        }
+      ],
+      "log": [
+        {
+          "date": "2026-12-30",
+          "author": "Antigravity",
+          "text": "נוצר פתק פרויקט בכספת (ממתין לקישור ציבורי לפרסום באתר)"
+        },
+        {
+          "date": "2026-12-30",
+          "author": "Antigravity",
+          "text": "הועלה ל-GitHub Pages ופורסם במרכז הפרויקטים"
         }
       ]
     },
